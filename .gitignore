@@ -5,3 +5,8 @@ build/
 dist/
 demo/acervo/
 demo/mapa/
+
+# segredos fora do git (raio-x 07/11/2026)
+.env*
+!.env.example
+*.bak*
