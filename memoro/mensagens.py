@@ -72,6 +72,7 @@ MENSAGENS = {
     "ajuda-log": ("show the event log", "mostra o diário de eventos"),
     "ajuda-mapa": ("build or serve the memory map", "gera ou serve o mapa da memória"),
     "ajuda-doutor": ("check files against the event log and git", "confere arquivos contra o diário e o git"),
+    "ajuda-mcp": ("serve the MCP tools over stdio", "serve as ferramentas MCP no stdio"),
     "ajuda-adotar-tudo": ("adopt every file the doctor flags", "adota todo arquivo que o doutor acusa"),
     "ajuda-novo": ("write even if a similar fact exists", "grava mesmo com fato parecido"),
     "ajuda-motivo": ("why (required)", "por quê (obrigatório)"),

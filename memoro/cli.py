@@ -409,6 +409,19 @@ class ComandoAdotarTudo(Comando):
         return 1 if recusados else 0
 
 
+class ComandoMcp(Comando):
+    nome = "mcp"
+
+    def configurar(self, subparser):
+        return
+
+    def executar(self, args):
+        from memoro.mcp import ServidorMcp  # import tardio: mcp importa esta Cli
+        ServidorMcp(self._cli.raiz, usuario=self._usuario(),
+                    ambiente=self._cli.ambiente).servir(self._cli.entrada, self._cli.saida)
+        return 0
+
+
 class ComandoLog(Comando):
     nome = "log"
 
@@ -445,7 +458,7 @@ class Cli:
             ComandoRecall(self),
             ComandoAdd(self), ComandoUpdate(self), ComandoRm(self),
             ComandoPurga(self), ComandoLog(self), ComandoDoMapa(self),
-            ComandoDoutor(self), ComandoAdotarTudo(self),
+            ComandoDoutor(self), ComandoAdotarTudo(self), ComandoMcp(self),
         )
 
     @property

@@ -170,9 +170,9 @@ class TesteGitContraDiario(ComRaiz):
         self.assertEqual(self.cli("doutor")[0], 1)
 
     def test_commit_que_falhou_na_porta_aparece_como_evento_sem_commit(self):
-        gancho = self.raiz / ".git" / "hooks" / "pre-commit"
-        gancho.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
-        gancho.chmod(0o755)
+        # index.lock derruba o commit em qualquer máquina; hook pre-commit não serve
+        # de simulação porque core.hooksPath global pode apontar pra outro lugar
+        (self.raiz / ".git" / "index.lock").write_text("", encoding="utf-8")
         self.cli("add", "casa", "fogao", "--desc", "fogão de quatro bocas", entrada="corpo\n")
         self.assertEqual(self.tipos(), [("evento-sem-commit", "casa/fogao")])
 

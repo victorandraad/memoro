@@ -227,9 +227,9 @@ class TestGit(ComPorta):
     def test_commit_que_falha_deixa_evento_ok_e_aviso(self):
         # escolha: o evento já foi gravado e descreve o disco; o doutor (D7) acusa o commit que faltou
         self.iniciar_git()
-        gancho = self.raiz / ".git" / "hooks" / "pre-commit"
-        gancho.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
-        gancho.chmod(0o755)
+        # index.lock derruba add e commit em qualquer máquina; hook pre-commit não serve
+        # de simulação porque core.hooksPath global pode apontar pra outro lugar
+        (self.raiz / ".git" / "index.lock").write_text("", encoding="utf-8")
         r = self.porta.add("casa", "fogao", "d", "c\n")
         self.assertTrue(any("sem commit" in a for a in r.avisos))
         self.assertEqual([(e.op, e.id, e.ok) for e in self.eventos()][-1], ("add", "casa/fogao", True))

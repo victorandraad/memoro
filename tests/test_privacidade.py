@@ -76,10 +76,18 @@ class VarreduraDePrivacidade:
         return [n for n in saida.splitlines() if n not in self._isentos and (self._raiz / n).is_file()]
 
     def achados(self):
-        """Lista de 'arquivo:linha: motivo'. O motivo nunca repete o termo: só o prefixo do hash."""
+        """Lista de 'arquivo:linha: motivo'. O motivo nunca repete o termo: só o prefixo do hash.
+
+        Binário fica fora: NUL nos primeiros 8000 bytes, o mesmo critério do git.
+        Byte comprimido de imagem/filme tokenizado casa com hash por acaso, e
+        metadado de binário não é onde termo privado vaza neste repo.
+        """
         achados = []
         for nome in self.arquivos():
-            texto = (self._raiz / nome).read_text(encoding="utf-8", errors="replace")
+            bruto = (self._raiz / nome).read_bytes()
+            if b"\x00" in bruto[:8000]:
+                continue
+            texto = bruto.decode("utf-8", errors="replace")
             for n, linha in enumerate(texto.splitlines(), 1):
                 for motivo in self._motivos(linha):
                     achados.append("%s:%d: %s" % (nome, n, motivo))
@@ -141,6 +149,14 @@ class TestVarredura(unittest.TestCase):
 
     def test_isento_fica_fora(self):
         self.assertEqual(self._varrer("LICENSE", "acmesecreto\n", hashes=self.extra), [])
+
+    def test_binario_nao_e_varrido_como_texto(self):
+        # filme/imagem versionado: bytes comprimidos tokenizados viram "termo" por acaso;
+        # binário (NUL no começo, como o git detecta) fica fora, texto continua varrido
+        (self.raiz / "filme.webp").write_bytes(b"RIFF\x00\x00\x00\x00WEBP" + b"\x00acmesecreto\xff" * 64)
+        (self.raiz / "nota.txt").write_text("acmesecreto\n", encoding="utf-8")
+        achados = VarreduraDePrivacidade(self.raiz, hashes=self.extra).achados()
+        self.assertEqual([a.split(":")[0] for a in achados], ["nota.txt"])
 
 
 if __name__ == "__main__":
