@@ -81,6 +81,25 @@ is skipped. The gate commits the fact and its event together.
 
 Fact format and every refusal, with examples the test suite checks: [SPEC.md](SPEC.md) (Portuguese).
 
+## MCP server
+
+Agents that speak MCP can use memoro without shelling out. The server is thin
+(stdio, standard library only) and every tool goes through the same CLI and
+the same write gate: `memoro_add`, `memoro_recall`, `memoro_show`,
+`memoro_ls`, `memoro_doctor`. A gate refusal comes back as a tool error.
+
+```json
+{
+  "mcpServers": {
+    "memoro": {
+      "command": "python3",
+      "args": ["-m", "memoro", "mcp"],
+      "env": {"MEMORO_HOME": "/path/to/your/memoro", "PYTHONPATH": "/path/to/this/repo"}
+    }
+  }
+}
+```
+
 ## Contributing
 
 PRs welcome. Failing test first. Fixtures are always fictional (`casa`, `estudo`, `hobby`).

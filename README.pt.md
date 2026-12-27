@@ -169,6 +169,12 @@ bloco pronto pra colar em `CLAUDE.md`/`AGENTS.md` e o **hook de guarda** do Clau
 `$MEMORO_HOME/areas/` e ensina o comando certo. O hook cobre as ferramentas de edição; o `doutor`
 cobre o resto.
 
+Quem fala MCP não precisa de shell: `python3 -m memoro mcp` serve as
+ferramentas `memoro_add`, `memoro_recall`, `memoro_show`, `memoro_ls` e
+`memoro_doctor` no stdio, só com a biblioteca padrão. É camada fina sobre a
+mesma CLI: a porta continua única e a recusa dela volta como erro da
+ferramenta. Configuração de exemplo no [README](README.md#mcp-server).
+
 ## Importar uma pasta de markdown que já existe
 
 Ponha os arquivos em `areas/<area>/<nome>.md` com o frontmatter mínimo (`name`, `description`,

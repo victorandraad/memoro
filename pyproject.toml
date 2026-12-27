@@ -13,6 +13,7 @@ dependencies = []
 
 [project.scripts]
 memoro = "memoro.cli:main"
+memoro-mcp = "memoro.mcp:main"
 
 [tool.setuptools]
 packages = ["memoro"]
