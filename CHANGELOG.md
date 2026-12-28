@@ -25,6 +25,8 @@ Todas as mudanças relevantes do `memoro` ficam aqui. Formato
   juntos. Crash no meio deixa evento sem commit, nunca commit sem evento; commit que falha mantém o
   evento e o doutor acusa.
 - Adoção em lote cita cada id no corpo do commit (`memoro adocao <id>` por linha).
+- Licença trocada de GPL-3.0-or-later para MIT. Versões anteriores
+  seguem sob a GPL, como registrado na 0.1.0 abaixo.
 
 ## [0.1.0] - 2026-09-21
 

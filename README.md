@@ -113,8 +113,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) ([Portuguese](CONTRIBUTING.pt.md)).
 
 ## License
 
-[GPL-3.0](LICENSE). Use, modify, distribute. If you distribute a derivative, its code stays under
-the GPL: the idea stays public. Third-party map code: [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md).
+[MIT](LICENSE). Use, modify, distribute, including commercially, keeping the copyright
+and license notice. Third-party map code: [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md).
 
 The write gate, doctor, lenses, import and honest limits are documented in
 [README.pt.md](README.pt.md) (Portuguese, same flags).
