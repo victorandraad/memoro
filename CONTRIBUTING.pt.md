@@ -3,7 +3,7 @@
 # Contribuindo
 
 PRs abertos. Python 3.9+, só biblioteca padrão. Teste que falha primeiro, depois a implementação.
-Licença [GPL-3.0-or-later](LICENSE): o derivado distribuído continua GPL.
+Licença [MIT](LICENSE): pode usar, modificar e distribuir, mantendo o aviso de copyright e a licença.
 
 ```sh
 python -m unittest

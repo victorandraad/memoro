@@ -51,8 +51,8 @@ carregou demais. Detalhes em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licença
 
-[GPL-3.0-or-later](LICENSE). Pode usar, modificar e distribuir. Se distribuir um derivado, o código
-dele também fica sob a GPL: a ideia continua pública. Código de terceiro (mapa) em
+[MIT](LICENSE). Pode usar, modificar e distribuir, inclusive comercialmente, mantendo o aviso
+de copyright e a licença. Código de terceiro (mapa) em
 [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md).
 
 ![mapa de uma memória fictícia: cinco áreas, subáreas, heranças e duas referências pendentes](docs/img/mapa.png)
@@ -235,5 +235,5 @@ $MEMORO_HOME/            (padrão: ~/memoro)
 python3 -m unittest
 ```
 
-Veja [CONTRIBUTING.md](CONTRIBUTING.md). Licença [GPL-3.0-or-later](LICENSE); código de terceiro em
+Veja [CONTRIBUTING.md](CONTRIBUTING.md). Licença [MIT](LICENSE); código de terceiro em
 [LICENCAS-DE-TERCEIROS.md](LICENCAS-DE-TERCEIROS.md).

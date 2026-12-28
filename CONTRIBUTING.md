@@ -1,7 +1,7 @@
 # Contributing
 
 PRs welcome. Python 3.9+, standard library only. Failing test first, then the implementation.
-License [GPL-3.0](LICENSE): distributed derivatives stay GPL.
+License [MIT](LICENSE): use, modify and distribute, keeping the copyright and license notice.
 
 Portuguese: [CONTRIBUTING.pt.md](CONTRIBUTING.pt.md).
 
